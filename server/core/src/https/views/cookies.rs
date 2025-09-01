@@ -1,17 +1,17 @@
 //! Support Utilities for interacting with cookies.
 
 use crate::https::ServerState;
-use axum_extra::extract::cookie::{Cookie, CookieJar, SameSite};
+use axum_extra::extract::cookie::{Cookie, CookieJar};
 use compact_jwt::{Jws, JwsSigner};
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 
 fn new_cookie<'a>(state: &'_ ServerState, ck_id: &'a str, value: String) -> Cookie<'a> {
     let mut token_cookie = Cookie::new(ck_id, value);
-    token_cookie.set_secure(state.secure_cookies);
-    token_cookie.set_same_site(SameSite::Lax);
+    token_cookie.set_secure(false);
+    // token_cookie.set_same_site(SameSite::None);
     // Prevent Document.cookie accessing this. Still works with fetch.
-    token_cookie.set_http_only(true);
+    token_cookie.set_http_only(false);
     // We set a domain here because it allows subdomains
     // of the idm to share the cookie. If domain was incorrect
     // then webauthn won't work anyway!
