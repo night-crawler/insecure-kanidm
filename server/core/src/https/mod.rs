@@ -234,7 +234,7 @@ pub async fn create_https_server(
         csp_header,
         origin: config.origin,
         domain: config.domain.clone(),
-        secure_cookies: config.integration_test_config.is_none(),
+        secure_cookies: false,
     };
 
     let static_routes = match config.role {
